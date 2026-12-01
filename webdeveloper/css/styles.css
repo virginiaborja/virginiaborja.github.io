@@ -460,8 +460,13 @@ mark { background: rgba(250, 204, 21, 0.35); color: inherit; border-radius: 3px;
 .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
 .tags li { font-size: 0.78rem; font-weight: 500; padding: 0.22rem 0.6rem; border-radius: 6px; background: var(--bg-alt); border: 1px solid var(--line); color: var(--text-soft); }
 .project-body .text-link { margin-top: auto; padding-top: 1rem; }
-.project-wide { grid-column: span 2; flex-direction: row; align-items: center; justify-content: space-between; gap: 1.5rem; padding-right: 1.5rem; }
-.project-wide .project-body { flex: 1; }
+.project-compact .project-body { padding: 1.5rem; }
+.project-compact h3 { display: flex; align-items: center; gap: 0.5rem; }
+.project-compact .btn { align-self: flex-start; margin-top: auto; }
+.project-compact .tags { margin-bottom: 1.25rem; }
+.project-github { position: relative; border-color: transparent; background:
+  linear-gradient(var(--surface), var(--surface)) padding-box,
+  linear-gradient(120deg, var(--accent), var(--accent-2)) border-box; }
 
 /* ---------- Contact ---------- */
 .contact { padding: clamp(1.75rem, 4vw, 2.75rem); display: grid; grid-template-columns: auto 1fr; gap: 1.5rem 1.75rem; align-items: center; position: relative; overflow: hidden; }
@@ -473,7 +478,7 @@ mark { background: rgba(250, 204, 21, 0.35); color: inherit; border-radius: 3px;
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); padding: 1.75rem 0; }
-.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; font-size: 0.85rem; color: var(--text-muted); }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; font-size: 0.85rem; color: var(--text-muted); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
@@ -514,11 +519,9 @@ mark { background: rgba(250, 204, 21, 0.35); color: inherit; border-radius: 3px;
 
 @media (max-width: 700px) {
   .results-grid, .collections, .sites, .articles, .projects { grid-template-columns: 1fr; }
-  .conversions, .collection-wide, .project-wide { grid-column: auto; }
+  .conversions, .collection-wide { grid-column: auto; }
   .collection-wide { display: flex; }
   .collection-wide .did { margin-top: 0.9rem; }
-  .project-wide { flex-direction: column; align-items: flex-start; padding: 0 0 1.5rem; }
-  .project-wide .btn { margin-left: 1.5rem; }
   .kpi { grid-template-columns: 1fr; gap: 0.5rem; }
   .compare-row { grid-template-columns: 6rem 1fr 3.5rem; gap: 0.5rem; }
   .case-steps > div { grid-template-columns: 1fr; gap: 0.3rem; }
