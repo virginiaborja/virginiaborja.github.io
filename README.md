@@ -10,22 +10,24 @@ The landing page is a simple card menu that links out to the three sections belo
 
 ## ✨ Site Sections
 
-### 📄 [Resume](https://virginiaborja.github.io/resume/) — `resume/`
-My professional resume as an interactive web page: skills, experience (web design & AI development at Palm Beach Atlantic University, internships at Engajer AI and The Ritz-Carlton Dallas, and more), projects, education, semester-by-semester coursework, languages, and awards. Includes a responsive hamburger navigation for mobile.
+### 📄 [Resume](https://virginiaborja.github.io/virginiaborja.resume/)
+The landing page now links to my current résumé site, which lives in its own repo ([virginiaborja.resume](https://github.com/virginiaborja/virginiaborja.resume)). The older `resume/` folder is still in this repo, an earlier interactive version with skills, experience (web design & AI development at Palm Beach Atlantic University, internships at Engajer AI and The Ritz-Carlton Dallas, and more), projects, education, semester-by-semester coursework, languages, and awards. Includes a responsive hamburger navigation for mobile.
 
 ### 🎨 [Portfolio](https://virginiaborja.github.io/portfolio/) — `portfolio/`
 A more personal take on my background — skills, experience, education, and photo galleries (family, travel, food, sports, and more) that show who I am beyond the code.
 
 ### 💻 [Web Developer](https://virginiaborja.github.io/webdeveloper/) — `webdeveloper/`
-My freelance web-development page: services offered, my five-step process (consultation → quote → design → development → launch & support), a timeline of 20+ client and university projects, and contact info.
+My web developer portfolio: program-page SEO results, the 300 pages I worked on for Palm Beach Atlantic University (with a searchable explorer of every page), case studies, published writing, external websites, software projects and contact info. Light/dark theme shared with the résumé site.
 
-> 🇺🇸🇧🇷 **Bilingual:** the Web Developer page is available in English (`index.html`) and Portuguese (`index-pt.html`), with a language switcher on the page.
+- `index.html` — the page (`index-pt.html` now redirects to it)
+- `data/pba-pages.json` — every PBA page with its collection and public link, generated from my portfolio inventory spreadsheet
+- `css/styles.css`, `js/main.js` — styles and progressive enhancement (theme, navigation, charts, page explorer)
 
 ## 🛠️ Built With
 
 - **HTML5** — semantic, accessible markup
 - **CSS3** — flexbox and grid layouts, timelines, card grids, responsive breakpoints (styles are embedded in some pages and in per-section `css/styles.css` files in others)
-- **Vanilla JavaScript** — small touches like the mobile menu toggle
+- **Vanilla JavaScript** — the mobile menu, the light/dark theme, and the web developer page's charts and page explorer
 - **Google Fonts** (Poppins) and **GitHub Pages** for hosting
 
 No frameworks, no build step — every page is plain static HTML you can open directly.
@@ -51,10 +53,12 @@ virginiaborja.github.io/
 ├── portfolio/            # Personal portfolio with photo galleries
 │   ├── index.html
 │   └── images/
-└── webdeveloper/         # Freelance web-dev services page (EN + PT)
-    ├── index.html        # English version
-    ├── index-pt.html     # Portuguese version
+└── webdeveloper/         # Web developer portfolio
+    ├── index.html
+    ├── index-pt.html     # Redirects to index.html
     ├── css/styles.css
+    ├── js/main.js
+    ├── data/pba-pages.json
     └── images/
 ```
 
@@ -72,4 +76,4 @@ Client projects that live in their own repos (also served via GitHub Pages):
 
 ---
 
-© 2025 Virginia Borja. All rights reserved.
+© 2026 Virginia Borja. All rights reserved.
