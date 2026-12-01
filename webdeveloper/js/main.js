@@ -9,7 +9,10 @@
   /* ---------- Language strings ---------- */
   // English is the HTML itself; these are the English versions of strings built in JS.
   var EN = {
-    meta: { title: document.title, description: (document.querySelector('meta[name="description"]') || {}).content || '' },
+    meta: {
+      title: 'Virginia Borja | Web Designer &amp; Developer',
+      description: 'Portfolio of Virginia Borja, web designer and developer (Software Engineering / AI). {hero}+ university webpages for Palm Beach Atlantic University, program-page SEO results, client websites, published writing and software projects.'
+    },
     ui: {
       themeDark: 'Switch to dark theme', themeLight: 'Switch to light theme',
       menuOpen: 'Open menu', menuClose: 'Close menu',
@@ -182,6 +185,39 @@
   var GROUPS = { programs: ['bs', 'ba', 'minor'] };
   var pending = null;
 
+  /* ---------- Counts: every number on the page comes from data/pba-pages.json ---------- */
+  var counts = null;
+  function computeCounts(json) {
+    var c = { total: json.pages.length, 'rinker-profiles': 0, 'arts-events': 0 };
+    json.collections.forEach(function (col) { c[col.id] = 0; });
+    json.pages.forEach(function (p) {
+      c[p.c] = (c[p.c] || 0) + 1;
+      if (p.c === 'rinker' && p.g !== 'Main pages') c['rinker-profiles']++;
+      if (p.c === 'arts' && p.g === 'Event pages') c['arts-events']++;
+    });
+    c.programs = GROUPS.programs.reduce(function (n, id) { return n + (c[id] || 0); }, 0);
+    c.hero = Math.floor(c.total / 50) * 50; // shown as "300+": rounded down to the nearest 50
+    return c;
+  }
+  function fmt(n) { return Number(n).toLocaleString(LANG_ATTR[lang]); }
+  function applyCounts() {
+    if (!counts) return;
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var v = counts[el.getAttribute('data-count')];
+      if (v !== undefined) el.textContent = fmt(v);
+    });
+    // Collections that are still empty (e.g. Master's programs) stay hidden until they have pages.
+    document.querySelectorAll('[data-collection]').forEach(function (el) {
+      el.hidden = !counts[el.getAttribute('data-collection')];
+    });
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute('content', metaDescription());
+  }
+  function metaDescription() {
+    var hero = counts ? fmt(counts.hero) : null;
+    return pack().meta.description.replace('{hero}', hero || fmt(300));
+  }
+
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -235,7 +271,7 @@
     }).join('');
     var q = searchEl.value.trim();
     listEl.innerHTML = html || '<li class="empty">' + esc(ui('noMatch', { q: q })) + '</li>';
-    statusEl.textContent = ui('showing', { shown: shown.length, total: rows.length }) +
+    statusEl.textContent = ui('showing', { shown: fmt(shown.length), total: fmt(rows.length) }) +
       (state.filter === 'all' ? '' : ui('inColl', { label: collLabel(state.filter) })) +
       (state.query ? ui('matching', { q: q }) : '') + '.';
     moreBtn.hidden = rows.length <= state.limit;
@@ -244,13 +280,11 @@
 
   function renderChips() {
     if (!data) return;
-    var programs = data.collections.filter(function (c) { return GROUPS.programs.indexOf(c.id) >= 0; })
-      .reduce(function (n, c) { return n + c.count; }, 0);
-    var chips = [{ id: 'all', count: data.total }, { id: 'programs', count: programs }];
-    data.collections.forEach(function (c) { chips.push({ id: c.id, count: c.count }); });
+    var chips = [{ id: 'all', count: counts.total }, { id: 'programs', count: counts.programs }];
+    data.collections.forEach(function (c) { if (counts[c.id]) chips.push({ id: c.id, count: counts[c.id] }); });
     chipsEl.innerHTML = chips.map(function (c) {
       return '<button class="chip" type="button" data-id="' + c.id + '" aria-pressed="' + (c.id === state.filter) + '">' +
-        esc(collLabel(c.id)) + ' <span>' + c.count + '</span></button>';
+        esc(collLabel(c.id)) + ' <span>' + fmt(c.count) + '</span></button>';
     }).join('');
   }
 
@@ -298,9 +332,9 @@
     var p = pack();
     root.lang = LANG_ATTR[lang];
     root.setAttribute('data-lang', lang);
-    document.title = lang === 'en' ? EN.meta.title : p.meta.title.replace(/&amp;/g, '&');
+    document.title = p.meta.title.replace(/&amp;/g, '&');
     var desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', lang === 'en' ? EN.meta.description : p.meta.description);
+    if (desc) desc.setAttribute('content', metaDescription());
     textEls.forEach(function (el) {
       var v = lang === 'en' ? el._en : p.t[el.getAttribute('data-i18n')];
       el.innerHTML = v !== undefined ? v : el._en;
@@ -320,6 +354,7 @@
     setThemeLabel();
     setMenu(nav.classList.contains('is-open'));
     labelDumbbells();
+    applyCounts();
     if (data) { indexPages(); renderChips(); render(); }
     markExternalLinks();
     if (remember) store('lang', lang);
@@ -336,6 +371,8 @@
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (json) {
       data = json;
+      counts = computeCounts(json);
+      applyCounts();
       data.labels = {};
       data.collections.forEach(function (c) { data.labels[c.id] = c.label; });
       indexPages();

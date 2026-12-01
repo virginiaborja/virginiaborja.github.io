@@ -131,11 +131,11 @@
       <div class="container hero-inner">
         <p class="hero-kicker" data-i18n="hero-kicker">Web Designer &amp; Developer <span aria-hidden="true">&middot;</span> Software Engineering / AI</p>
         <h1 id="hero-title">Virginia Borja</h1>
-        <p class="hero-lead" data-i18n="hero-lead">I design, build and optimize websites that people can find and use. On Palm Beach Atlantic University&rsquo;s web team I have created, redesigned or updated <strong>300+ webpages</strong>, including the B.S. program pages, where organic sessions grew <strong>322.9%</strong> year over year.</p>
+        <p class="hero-lead" data-i18n="hero-lead">I design, build and optimize websites that people can find and use. On Palm Beach Atlantic University&rsquo;s web team I have created, redesigned or updated <strong><span data-count="hero">300</span>+ webpages</strong>, including the B.S. program pages, where organic sessions grew <strong>322.9%</strong> year over year.</p>
 
         <ul class="hero-stats" aria-label="Highlights" data-i18n-attr="aria-label:stats-label">
           <li class="stat">
-            <span class="stat-value">300+</span>
+            <span class="stat-value"><span data-count="hero">300</span>+</span>
             <span class="stat-label" data-i18n="stat1">PBA webpages created, redesigned or updated</span>
           </li>
           <li class="stat">
@@ -272,17 +272,17 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="kicker">Palm Beach Atlantic University</p>
-          <h2 id="pba-title" data-i18n="pba-title">300+ webpages across the university&rsquo;s site</h2>
+          <h2 id="pba-title" data-i18n="pba-title"><span data-count="hero">300</span>+ webpages across the university&rsquo;s site</h2>
           <p class="section-intro" data-i18n="pba-intro">As a Web Designer &amp; AI Developer on PBA&rsquo;s web team, I build and maintain pages in the university&rsquo;s WordPress site: academic programs, student stories, housing, faculty, financial aid, events and campaign pages. Every page is listed in the <a href="#explorer">explorer below</a>.</p>
         </header>
 
         <div class="collections">
           <article class="card collection collection-wide reveal">
             <div class="collection-head">
-              <p class="collection-count">127</p>
+              <p class="collection-count" data-count="programs">127</p>
               <div>
                 <h3 data-i18n="c-prog-h">Academic program pages</h3>
-                <p class="collection-split" data-i18n="c-prog-split">52 B.S. <span aria-hidden="true">&middot;</span> 28 B.A. <span aria-hidden="true">&middot;</span> 47 minors</p>
+                <p class="collection-split" data-i18n="c-prog-split"><span data-count="bs">52</span> B.S. <span aria-hidden="true">&middot;</span> <span data-count="ba">28</span> B.A. <span aria-hidden="true">&middot;</span> <span data-count="minor">47</span> minors</p>
               </div>
             </div>
             <p data-i18n="c-prog-p">The pages prospective students use to compare majors, concentrations and minors.</p>
@@ -297,13 +297,22 @@
                 <li><a href="https://www.pba.edu/academics/majors-degrees/marketing-bs/" target="_blank" rel="noopener noreferrer">Marketing, B.S.</a></li>
                 <li><a href="https://www.pba.edu/academics/majors-degrees/sports-broadcasting-ba/" target="_blank" rel="noopener noreferrer">Sports Broadcasting, B.A.</a></li>
               </ul>
-              <button class="browse" type="button" data-browse="programs" data-i18n="c-prog-browse">Browse all 127 program pages</button>
+              <button class="browse" type="button" data-browse="programs" data-i18n="c-prog-browse">Browse all <span data-count="programs">127</span> program pages</button>
             </div>
+          </article>
+
+          <article class="card collection reveal" data-collection="masters" hidden>
+            <div class="collection-head">
+              <p class="collection-count" data-count="masters">0</p>
+              <div><h3 data-i18n="c-ms-h">Master&rsquo;s program pages</h3></div>
+            </div>
+            <p data-i18n="c-ms-p">Program pages for PBA&rsquo;s master&rsquo;s degrees.</p>
+            <button class="browse" type="button" data-browse="masters" data-i18n="c-ms-browse">Browse all <span data-count="masters">0</span> pages</button>
           </article>
 
           <article class="card collection reveal">
             <div class="collection-head">
-              <p class="collection-count">58</p>
+              <p class="collection-count" data-count="stories">58</p>
               <div><h3>Student Stories</h3></div>
             </div>
             <p data-i18n="c-stories-p">Stories of PBA students and their journeys, told through written profiles, photos and video interviews.</p>
@@ -316,15 +325,15 @@
               <li><a href="https://www.pba.edu/academics/outcomes/student-stories/tyler-scheuer/" target="_blank" rel="noopener noreferrer">Tyler Scheuer</a></li>
               <li><a href="https://www.pba.edu/academics/outcomes/student-stories/dr-harm-maarsingh/" target="_blank" rel="noopener noreferrer">Dr. Harm Maarsingh</a></li>
             </ul>
-            <button class="browse" type="button" data-browse="stories" data-i18n="c-stories-browse">Browse all 58 stories</button>
+            <button class="browse" type="button" data-browse="stories" data-i18n="c-stories-browse">Browse all <span data-count="stories">58</span> stories</button>
           </article>
 
           <article class="card collection reveal">
             <div class="collection-head">
-              <p class="collection-count">44</p>
+              <p class="collection-count" data-count="rinker">44</p>
               <div><h3 data-i18n="c-rinker-h">Rinker College of Business faculty</h3></div>
             </div>
-            <p data-i18n="c-rinker-p">The business school&rsquo;s faculty directory, homepage and 42 individual faculty and staff profiles.</p>
+            <p data-i18n="c-rinker-p">The business school&rsquo;s faculty directory, homepage and <span data-count="rinker-profiles">42</span> individual faculty and staff profiles.</p>
             <ul class="did">
               <li data-i18n="c-rinker-d1">Updated directory listings, titles, biographies and headshots.</li>
               <li data-i18n="c-rinker-d2">Reviewed every profile and the college homepage, including dean information and the hero video.</li>
@@ -334,12 +343,12 @@
               <li><a href="https://www.pba.edu/academics/schools/rinker-business/faculty/" data-i18n="ex-faculty-dir" target="_blank" rel="noopener noreferrer">Faculty directory</a></li>
               <li><a href="https://www.pba.edu/academics/schools/rinker-business/" data-i18n="ex-college-home" target="_blank" rel="noopener noreferrer">College homepage</a></li>
             </ul>
-            <button class="browse" type="button" data-browse="rinker" data-i18n="c-rinker-browse">Browse all 44 pages</button>
+            <button class="browse" type="button" data-browse="rinker" data-i18n="c-rinker-browse">Browse all <span data-count="rinker">44</span> pages</button>
           </article>
 
           <article class="card collection reveal">
             <div class="collection-head">
-              <p class="collection-count">24</p>
+              <p class="collection-count" data-count="finaid">24</p>
               <div><h3>Financial Aid</h3></div>
             </div>
             <p data-i18n="c-fa-p">The full Financial Aid section: how to apply, costs, scholarships and grants, loans and other aid.</p>
@@ -353,12 +362,12 @@
               <li><a href="https://www.pba.edu/financial-aid/types-of-aid/scholarships/" target="_blank" rel="noopener noreferrer">Scholarships</a></li>
               <li><a href="https://www.pba.edu/financial-aid/types-of-aid/loans/" target="_blank" rel="noopener noreferrer">Loans</a></li>
             </ul>
-            <button class="browse" type="button" data-browse="finaid" data-i18n="c-fa-browse">Browse all 24 pages</button>
+            <button class="browse" type="button" data-browse="finaid" data-i18n="c-fa-browse">Browse all <span data-count="finaid">24</span> pages</button>
           </article>
 
           <article class="card collection reveal">
             <div class="collection-head">
-              <p class="collection-count">21</p>
+              <p class="collection-count" data-count="additional">21</p>
               <div><h3 data-i18n="c-add-h">Additional pages</h3></div>
             </div>
             <p data-i18n="c-add-p">Knowledge Hub landing pages, campaign and recognition pages, and school pages.</p>
@@ -372,12 +381,12 @@
               <li><a href="https://godsizeddreams.pba.edu/" target="_blank" rel="noopener noreferrer">God-Sized Dreams</a></li>
               <li><a href="https://www.pba.edu/about/growth/women-of-distinction/" target="_blank" rel="noopener noreferrer">Women of Distinction</a></li>
             </ul>
-            <button class="browse" type="button" data-browse="additional" data-i18n="c-add-browse">Browse all 21 pages</button>
+            <button class="browse" type="button" data-browse="additional" data-i18n="c-add-browse">Browse all <span data-count="additional">21</span> pages</button>
           </article>
 
           <article class="card collection reveal">
             <div class="collection-head">
-              <p class="collection-count">14</p>
+              <p class="collection-count" data-count="housing">14</p>
               <div><h3 data-i18n="c-housing-h">Housing</h3></div>
             </div>
             <p data-i18n="c-housing-p">Residence hall and apartment pages, the Campus Living overview and the Housing &amp; Meal Plans pricing page.</p>
@@ -390,25 +399,25 @@
               <li><a href="https://www.pba.edu/campus-life/campus-living/baxter/" target="_blank" rel="noopener noreferrer">Baxter Hall</a></li>
               <li><a href="https://www.pba.edu/financial-aid/tuition-fees/housing-meal-plans/" target="_blank" rel="noopener noreferrer">Housing &amp; Meal Plans</a></li>
             </ul>
-            <button class="browse" type="button" data-browse="housing" data-i18n="c-housing-browse">Browse all 14 pages</button>
+            <button class="browse" type="button" data-browse="housing" data-i18n="c-housing-browse">Browse all <span data-count="housing">14</span> pages</button>
           </article>
 
           <article class="card collection reveal">
             <div class="collection-head">
-              <p class="collection-count">12</p>
+              <p class="collection-count" data-count="arts">12</p>
               <div><h3 data-i18n="c-arts-h">Arts performances &amp; events</h3></div>
             </div>
             <p data-i18n="c-arts-p">The College of the Arts performances landing page and the event pages it lists.</p>
             <ul class="did">
               <li data-i18n="c-arts-d1">Built the landing page&rsquo;s dynamic event display with a WordPress shortcode.</li>
-              <li data-i18n="c-arts-d2">Categorized 11 existing event pages so they appear on it automatically.</li>
+              <li data-i18n="c-arts-d2">Categorized <span data-count="arts-events">11</span> existing event pages so they appear on it automatically.</li>
             </ul>
             <p class="examples-label" data-i18n="examples">Examples</p>
             <ul class="examples">
               <li><a href="https://www.pba.edu/academics/schools/college-of-the-arts/performing-arts/performances/" target="_blank" rel="noopener noreferrer">College of the Arts Performances</a></li>
               <li><a href="https://www.pba.edu/event/opera-workshop/" target="_blank" rel="noopener noreferrer">Opera Workshop</a></li>
             </ul>
-            <button class="browse" type="button" data-browse="arts" data-i18n="c-arts-browse">Browse all 12 pages</button>
+            <button class="browse" type="button" data-browse="arts" data-i18n="c-arts-browse">Browse all <span data-count="arts">12</span> pages</button>
           </article>
         </div>
 
@@ -447,10 +456,10 @@
 
         <div class="cases">
           <article class="case card reveal" aria-labelledby="case1">
-            <p class="case-tag" data-i18n="case1-tag">127 pages <span aria-hidden="true">&middot;</span> SEO</p>
+            <p class="case-tag" data-i18n="case1-tag"><span data-count="programs">127</span> pages <span aria-hidden="true">&middot;</span> SEO</p>
             <h3 id="case1" data-i18n="c-prog-h">Academic program pages</h3>
             <dl class="case-steps">
-              <div><dt data-i18n="challenge">Challenge</dt><dd data-i18n="case1-ch">Program pages are where prospective students compare majors and decide whether to apply. Across 127 B.S., B.A. and minor pages, they needed one structure that both visitors and search engines could follow.</dd></div>
+              <div><dt data-i18n="challenge">Challenge</dt><dd data-i18n="case1-ch">Program pages are where prospective students compare majors and decide whether to apply. Across <span data-count="programs">127</span> B.S., B.A. and minor pages, they needed one structure that both visitors and search engines could follow.</dd></div>
               <div><dt data-i18n="did">What I did</dt><dd data-i18n="case1-did">Restructured each page into a consistent layout, optimized for search, as part of PBA&rsquo;s web team.</dd></div>
               <div><dt data-i18n="result">Result</dt><dd>
                 <ul class="case-results">
@@ -476,22 +485,22 @@
           </article>
 
           <article class="case card reveal" aria-labelledby="case3">
-            <p class="case-tag" data-i18n="case3-tag">24 pages <span aria-hidden="true">&middot;</span> Information architecture</p>
+            <p class="case-tag" data-i18n="case3-tag"><span data-count="finaid">24</span> pages <span aria-hidden="true">&middot;</span> Information architecture</p>
             <h3 id="case3" data-i18n="case3-h">Financial Aid section</h3>
             <dl class="case-steps">
               <div><dt data-i18n="challenge">Challenge</dt><dd data-i18n="case3-ch">Families look for costs, scholarships, grants and loans in one place, often while comparing schools.</dd></div>
-              <div><dt data-i18n="did">What I did</dt><dd data-i18n="case3-did">Revamped 24 pages across the section with clearer overviews and stronger calls to action, and added new category landing pages for Scholarships, Loans and Other Aid so each type of aid has its own entry point.</dd></div>
+              <div><dt data-i18n="did">What I did</dt><dd data-i18n="case3-did">Revamped <span data-count="finaid">24</span> pages across the section with clearer overviews and stronger calls to action, and added new category landing pages for Scholarships, Loans and Other Aid so each type of aid has its own entry point.</dd></div>
               <div><dt data-i18n="result">Result</dt><dd data-i18n="case3-res">A section organized by type of aid, from the overview down to individual scholarships, loans and programs.</dd></div>
             </dl>
             <a class="case-link" href="https://www.pba.edu/financial-aid/types-of-aid/" target="_blank" rel="noopener noreferrer"><span data-i18n="case3-link">View Types of Aid &amp; Scholarships</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </article>
 
           <article class="case card reveal" aria-labelledby="case4">
-            <p class="case-tag" data-i18n="case4-tag">12 pages <span aria-hidden="true">&middot;</span> WordPress</p>
+            <p class="case-tag" data-i18n="case4-tag"><span data-count="arts">12</span> pages <span aria-hidden="true">&middot;</span> WordPress</p>
             <h3 id="case4" data-i18n="case4-h">Arts performances landing page</h3>
             <dl class="case-steps">
               <div><dt data-i18n="challenge">Challenge</dt><dd data-i18n="case4-ch">The College of the Arts needed one page that lists its upcoming performances without hand-editing it for every event.</dd></div>
-              <div><dt data-i18n="did">What I did</dt><dd data-i18n="case4-did">Integrated a shortcode that displays events dynamically on the landing page and assigned 11 existing event pages to the Performances category. I also wrote targeted CSS for the event pages&rsquo; ticket links.</dd></div>
+              <div><dt data-i18n="did">What I did</dt><dd data-i18n="case4-did">Integrated a shortcode that displays events dynamically on the landing page and assigned <span data-count="arts-events">11</span> existing event pages to the Performances category. I also wrote targeted CSS for the event pages&rsquo; ticket links.</dd></div>
               <div><dt data-i18n="result">Result</dt><dd data-i18n="case4-res">Events tagged as performances appear on the landing page automatically.</dd></div>
             </dl>
             <a class="case-link" href="https://www.pba.edu/academics/schools/college-of-the-arts/performing-arts/performances/" target="_blank" rel="noopener noreferrer"><span data-i18n="case4-link">View the landing page</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
