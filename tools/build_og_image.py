@@ -51,7 +51,7 @@ mg = monogram(120, 26); og.paste(mg, (80, 80), mg)
 d.text((80, 250), "Virginia Borja", font=title, fill=(229, 231, 235))
 d.text((80, 345), "Web Designer & Developer", font=sub, fill=(147, 197, 253))
 d.text((80, 395), "Software Engineering / AI", font=sub, fill=(156, 163, 175))
-stats = [(HERO, "university webpages"), ("6", "published articles"), ("6", "external websites")]
+stats = [(HERO, "university webpages"), ("7", "published articles"), ("6", "external websites")]
 x = 80
 for big, label in stats:
     d.text((x, 470), big, font=font(["segoeuib.ttf"], 44), fill="white")

@@ -424,7 +424,7 @@ mark { background: rgba(250, 204, 21, 0.35); color: inherit; border-radius: 3px;
 .case-link { margin-top: 1.25rem; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; font-size: 0.92rem; align-self: flex-start; }
 
 /* ---------- Writing ---------- */
-.articles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.articles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .article { padding: 1.5rem; display: flex; flex-direction: column; }
 .article-meta { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
 .article h3 { font-size: 1.12rem; font-weight: 600; margin-top: 0.6rem; line-height: 1.35; }
