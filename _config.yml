@@ -1,0 +1,3 @@
+# GitHub Pages (Jekyll) settings: keep maintenance notes out of the published site.
+exclude:
+  - CLAUDE.md

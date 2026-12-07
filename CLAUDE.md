@@ -39,7 +39,7 @@ Preview locally with `python -m http.server 8000` from the repo root (the pages 
 - Add a record to `pages` in `webdeveloper/data/pba-pages.json` (`t` title, `c` collection id, `u` URL or `null`, optional `g`, `d`, `n`), or go through the inventory spreadsheet with `build_pba_pages.py`. Details and collection ids are in `tools/README.md`.
 - Counts update automatically: the hero "300+", collection cards, "Browse all" buttons, case-study counts and explorer totals are computed from the JSON in the browser. Never hand-edit a number inside a `data-count` span; `build_pages.py` fills the static fallback.
 - The hero figure is the total rounded down to the nearest 50. When it crosses a multiple of 50, also regenerate `webdeveloper/images/og-image.png` with `tools/build_og_image.py`.
-- Re-running `build_pba_pages.py` rebuilds the JSON from the spreadsheet, so JSON-only additions are lost unless they are also in the spreadsheet. The spreadsheet has private notes and stays outside the repo.
+- Re-running `build_pba_pages.py` rebuilds the JSON from the spreadsheet, so JSON-only additions are lost unless they are also in the spreadsheet. The spreadsheet stays outside the repo.
 - Never publish staging (`*.pantheonsite.io`) or `my.pba.edu` URLs.
 
 ### Articles (Writing section)
@@ -56,8 +56,8 @@ Preview locally with `python -m http.server 8000` from the repo root (the pages 
 ## Rules
 
 ### Git
-- Commit only as `virginiaborja <209005644+virginiaborja@users.noreply.github.com>`. Check `git config user.email` before the first commit of a session; the machine's global identity is a different account and must not be used.
-- NEVER add `Co-Authored-By`, "Claude", "Generated with", or any other AI attribution to commit messages, PR descriptions, code comments or site content.
+- Commit only as `virginiaborja <209005644+virginiaborja@users.noreply.github.com>`. Check `git config user.email` before the first commit of a session.
+- No trailers or attribution lines in commit messages or PR descriptions (no `Co-Authored-By` or similar).
 - Commit messages: one short imperative summary line, with a brief body when it helps.
 
 ### Content
@@ -65,8 +65,6 @@ Preview locally with `python -m http.server 8000` from the repo root (the pages 
 - No phone numbers on the landing page or the portfolio.
 - The PBA job title is "Web Designer & Developer", everywhere.
 - The company is "Inter & Co".
-- Describe the PBA request tool without naming ChatGPT.
-- The family business is "Pátio Virginia". Never use "Faraó Empreendimentos".
 - Don't change website content unless the task asks for it.
 
 ### After pushing
