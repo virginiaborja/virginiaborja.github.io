@@ -36,10 +36,18 @@ Preview locally with `python -m http.server 8000` from the repo root (the pages 
 **After any change to `index.html`, `webdeveloper/index.html`, the translations or the page data, run `python tools/build_pages.py` from the repo root** and commit what it changes. It rewrites the static count fallbacks, adds `target="_blank" rel="noopener noreferrer"` to every external link, and regenerates `webdeveloper/index-pt.html`.
 
 ### PBA pages
-- Add a record to `pages` in `webdeveloper/data/pba-pages.json` (`t` title, `c` collection id, `u` URL or `null`, optional `g`, `d`, `n`), or go through the inventory spreadsheet with `build_pba_pages.py`. Details and collection ids are in `tools/README.md`.
+The PBA pages inventory sheet (a Google Sheet kept outside the repo) is the source of truth. `webdeveloper/data/pba-pages.json` is generated from it. Its link is not recorded in this repo: ask Virginia for it when you need it.
+
+1. **Sheet first.** Add a row to the matching tab of the PBA pages inventory sheet (for example `1 - Student Stories`), in the same format as the other rows (`#`, page name, direct URL, notes) and in the same alphabetical position. The tab for each collection is listed in `tools/README.md`. For a program page, also add its official name to `tools/data/program-names.tsv`.
+2. **Regenerate.** Export the sheet as `.xlsx` to a folder outside the repo, then from the repo root run `python tools/build_pba_pages.py "path/to/inventory.xlsx"` followed by `python tools/build_pages.py`. The JSON diff should contain only the pages just added.
+3. **Check.** Open the page's link in a browser (pba.edu blocks command-line checkers). Preview the site and confirm the counts in English, Portuguese and Spanish: the collection count, the explorer total and the hero figure.
+4. **Ship.** Commit, push, wait for Pages to deploy and check the live site logged out (see "After pushing").
+
+- **Never edit `pba-pages.json` by hand to add a page.** This replaces "Option B" in `tools/README.md`. A hand-added record is silently dropped the next time the JSON is regenerated.
+- **If the sheet can't be reached in a session, stop and tell Virginia before changing anything.**
+
 - Counts update automatically: the hero "300+", collection cards, "Browse all" buttons, case-study counts and explorer totals are computed from the JSON in the browser. Never hand-edit a number inside a `data-count` span; `build_pages.py` fills the static fallback.
 - The hero figure is the total rounded down to the nearest 50. When it crosses a multiple of 50, also regenerate `webdeveloper/images/og-image.png` with `tools/build_og_image.py`.
-- Re-running `build_pba_pages.py` rebuilds the JSON from the spreadsheet, so JSON-only additions are lost unless they are also in the spreadsheet. The spreadsheet stays outside the repo.
 - Never publish staging (`*.pantheonsite.io`) or `my.pba.edu` URLs.
 
 ### Articles (Writing section)
