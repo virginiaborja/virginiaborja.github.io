@@ -62,12 +62,21 @@ TITLE_FIXES = {
 }
 
 
+def is_row_number(v):
+    """True for the "#" column of a data row. Google Sheets exports store 13 as 13.0."""
+    if v is None or isinstance(v, bool):
+        return False
+    if isinstance(v, (int, float)):
+        return float(v).is_integer()
+    return str(v).strip().isdigit()
+
+
 def rows(sheet):
     ws = wb[sheet]
     it = ws.iter_rows(values_only=True)
     next(it)
     for r in it:
-        if r and r[0] is not None and str(r[0]).strip().isdigit():
+        if r and is_row_number(r[0]):
             yield r
 
 

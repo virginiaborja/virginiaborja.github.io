@@ -22,9 +22,9 @@ The hero figure ("300+"), the collection counts on the cards, the "Browse all â€
 
 ## Adding pages
 
-### Option A: through the spreadsheet (recommended)
+The PBA pages inventory sheet is the source of truth: `webdeveloper/data/pba-pages.json` is generated from it and is never edited by hand. A record added only to the JSON is dropped the next time the file is regenerated.
 
-1. Add a row to the matching sheet of the inventory spreadsheet (`#`, page name, direct URL, notes). Collection sheets:
+1. Add a row to the matching tab of the inventory sheet (`#`, page name, direct URL, notes), in the same alphabetical position as the other rows. Collection tabs:
 
    | Sheet | Collection |
    | --- | --- |
@@ -38,7 +38,7 @@ The hero figure ("300+"), the collection counts on the cards, the "Browse all â€
    | `1 - Additional Pages` | Additional pages |
 
 2. For program pages, add the official name to `tools/data/program-names.tsv` (`slug<TAB>Name, B.S.`). If it's missing, the script uses the name from the spreadsheet.
-3. From the repo root:
+3. Download the sheet as `.xlsx` (File > Download > Microsoft Excel) to a folder outside the repo. Then, from the repo root:
 
    ```bash
    python tools/build_pba_pages.py "path/to/Virginia_Portfolio_Master_Inventory.xlsx"
@@ -47,11 +47,11 @@ The hero figure ("300+"), the collection counts on the cards, the "Browse all â€
 
 4. Preview the site locally (`python -m http.server 8000`, then open http://localhost:8000/webdeveloper/), commit and push.
 
-The spreadsheet itself isn't committed: it contains private notes. Keep it outside the repo.
+The sheet and its `.xlsx` export aren't committed. Keep them outside the repo.
 
-### Option B: edit the JSON directly
+### Record format
 
-For a quick addition, append a record to `pages` in `webdeveloper/data/pba-pages.json`, then run `python tools/build_pages.py`:
+For reference, each record in `pages` looks like this:
 
 ```json
 {"t": "Data Science, M.S.", "c": "masters", "u": "https://www.pba.edu/academics/majors-degrees/data-science-ms/"}
@@ -65,8 +65,6 @@ For a quick addition, append a record to `pages` in `webdeveloper/data/pba-pages
 | `g` | Optional subgroup (for example `Full-Time Faculty`, `Event pages`) |
 | `d` | Optional short description of what you did (Additional pages) |
 | `n` | Optional note shown under the title (for example why a page has no link) |
-
-Re-running `build_pba_pages.py` regenerates the file from the spreadsheet, so anything added only to the JSON is lost unless it's also in the spreadsheet.
 
 ## Link rules
 

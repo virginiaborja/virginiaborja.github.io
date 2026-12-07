@@ -43,7 +43,7 @@ The PBA pages inventory sheet (a Google Sheet kept outside the repo) is the sour
 3. **Check.** Open the page's link in a browser (pba.edu blocks command-line checkers). Preview the site and confirm the counts in English, Portuguese and Spanish: the collection count, the explorer total and the hero figure.
 4. **Ship.** Commit, push, wait for Pages to deploy and check the live site logged out (see "After pushing").
 
-- **Never edit `pba-pages.json` by hand to add a page.** This replaces "Option B" in `tools/README.md`. A hand-added record is silently dropped the next time the JSON is regenerated.
+- **Never edit `pba-pages.json` by hand to add a page.** A hand-added record is silently dropped the next time the JSON is regenerated.
 - **If the sheet can't be reached in a session, stop and tell Virginia before changing anything.**
 
 - Counts update automatically: the hero "300+", collection cards, "Browse all" buttons, case-study counts and explorer totals are computed from the JSON in the browser. Never hand-edit a number inside a `data-count` span; `build_pages.py` fills the static fallback.
